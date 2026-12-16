@@ -2,11 +2,9 @@ services:
   nginx:
     init: true
     read_only: true
-    build:
-      context: ./svc
-      dockerfile: ./nginx/Dockerfile
-      args:
-        SERVICES_HOSTNAME: ${SERVICES_HOSTNAME}
+    build: ./svc/nginx
+    environment:
+      - SERVICES_HOSTNAME=${SERVICES_HOSTNAME}
     volumes:
       - ./private/acme-tmp:/var/tmp/acme.sh:ro
       - ./private/certs:/certs:ro
@@ -52,7 +50,7 @@ services:
       - PROXY_BASE_URL=${PROXY_BASE_URL}
 
   acme.sh:
-    image: "neilpang/acme.sh@sha256:6960358a673694fc18d895f812585ca73f973ed278c2750c7b3f74485f493485"
+    image: "neilpang/acme.sh:3.1.7@sha256:28e41b1c19218550f516798877d701a2a9ca0903c67c2cd156df9a960da425b9"
     volumes:
       - acme.sh:/acme.sh
       - ./private/certs:/certs

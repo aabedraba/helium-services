@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-const VERSION = '202610121511';
-const BANG_CHECKSUM = 'a34a1f28fd7aaf343318518b2b2c0aa9a14d38daac3a5afa6551dc0a71d0d961';
+const VERSION = '202612141506';
+const BANG_CHECKSUM = 'adc9c0af3eee48456f9f7b699adbad15f3cda4085c3636a1354cfa729937942e';
 
 const SOURCE_URL_PREFIX = `https://raw.githubusercontent.com/kagisearch/bangs/refs/tags/${VERSION}`;
 
