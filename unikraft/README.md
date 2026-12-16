@@ -50,3 +50,23 @@ unikraft run --metro fra --name helium-nginx -m 256MiB --restart=on-failure \
 ```
 
 To point Helium at this deployment, use `https://helium-services.fra.unikraft.app` as the services host.
+
+## Update
+
+To put a new image on a live instance, build it remotely, then stop the instance, change its image, and start it again. `unikraft instance edit --image` does not change an instance in standby. The edit keeps the env, the domain, and the scale-to-zero policy.
+
+```sh
+unikraft build svc/extension-proxy --output abdallah_unikraft/helium-ext:latest --remote
+
+unikraft instance stop helium-ext
+unikraft instance edit helium-ext --image abdallah_unikraft/helium-ext@sha256:<digest> --pull-policy always
+unikraft instance start helium-ext
+```
+
+Use the digest that the build prints after `pushed image`. Do the same for `helium-ubo` and `helium-nginx`. Update nginx last.
+
+A remote build runs on the builder named `default`. The Rust toolchain of `extension-proxy` does not fit in the default cache size, so make the builder with a larger cache:
+
+```sh
+unikraft builder create default --metro dal --cache 20GiB --memory 4GiB --vcpus 2
+```
