@@ -1,0 +1,24 @@
+unikraft/nginx/nginx.conf
+  s_2551c099dea9a0::t_2b018743e6c4f0 55,57-59,96-106
+  s_2551c099dea9a0::t_7633ecb02dbdce 56
+unikraft/nginx/Dockerfile
+  s_2551c099dea9a0::t_2b018743e6c4f0 1,4,16-18
+svc/extension-proxy/Kraftfile
+  s_2551c099dea9a0::t_2b018743e6c4f0 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "500e433b697e96442c1218a728fa9fcea3f64aa9",
+  "prompts": {},
+  "sessions": {
+    "s_2551c099dea9a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67afb408-d068-498b-ac40-b095ffc4a1ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
