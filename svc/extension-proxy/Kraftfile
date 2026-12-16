@@ -9,14 +9,4 @@ rootfs:
   source: ./Dockerfile
   format: erofs
 
-env:
-  DENO_DIR: /deno-dir/
-
-cmd:
-  - /bin/deno
-  - serve
-  - --config=/app/deno.json
-  - --allow-env=HMAC_SECRET,PROXY_BASE_URL
-  - --allow-net
-  - --cached-only
-  - /app/main.ts
+cmd: ["/usr/local/bin/extension-proxy"]

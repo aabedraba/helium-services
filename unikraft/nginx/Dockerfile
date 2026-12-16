@@ -1,7 +1,7 @@
-FROM alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a AS prep
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS prep
 
 ARG BANGS_URL="https://raw.githubusercontent.com/imputnet/helium-services/refs/heads/main/svc/bangs/bangs.json"
-ARG DICT_COMMIT="cee14e319bb7603a1157bb4d1e216be64ee82b77"
+ARG DICT_COMMIT="eb106bd524eea61487644fffeec0d229fa41791a"
 
 RUN apk add --no-cache curl
 
@@ -13,7 +13,9 @@ RUN set -eux; \
         | tar xz -C /srv/dictionaries/dict; \
     find /srv/dictionaries/dict -type f -not -name '*.gz' -exec gzip -9 {} \;
 
-FROM nginx:1.30.1-alpine3.23-slim@sha256:a5688ea5d06cccc298505dddac20e8e28bfe7de67b015a374006593bc23700b1
+FROM nginx:1.31-alpine3.24-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc
+
+RUN apk add --no-cache ca-certificates
 
 COPY --from=prep /srv /srv
 COPY ./nginx.conf /etc/nginx/nginx.conf
