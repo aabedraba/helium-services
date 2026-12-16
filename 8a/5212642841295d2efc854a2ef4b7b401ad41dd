@@ -1,0 +1,19 @@
+unikraft/README.md
+  s_2551c099dea9a0::t_f5aaf6341f0419 53-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a5212642841295d2efc854a2ef4b7b401ad41dd",
+  "prompts": {},
+  "sessions": {
+    "s_2551c099dea9a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67afb408-d068-498b-ac40-b095ffc4a1ee",
+        "model": "unknown"
+      },
+      "human_author": "aabedraba <27779735+aabedraba@users.noreply.github.com>"
+    }
+  }
+}
